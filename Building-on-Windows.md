@@ -1,0 +1,60 @@
+## Building Hana and running the tests on Windows
+
+### Visual Studio 2015 with LLVM/Clang-cl
+
+The following are instructions to build Hana and run the tests with Visual Studio 2015 using the LLVM/Clang-cl compiler. This apparently requires a functional Visual Studio 2015 installation.
+Stable releases of pre-built LLVM/Clang-cl binaries are available from http://llvm.org/releases/download.html; snapshot releases from http://llvm.org/builds/. These binaries provide a special version of Clang which emulates the MSVC compiler, both in its arguments upon invokation, but also in its sometimes special C++ parsing and code generation behaviour. This binary is found after a standard installation in `C:\Program Files\LLVM\msbuild-bin\cl.exe`. Clang-cl also comes with a Visual Studio integration; just choose the platform toolset `LLVM-vs2014` in your VS project properties.
+
+#### - 32bit Debug build on the Windows command line
+
+After downloading and unpacking Hana in a directory, here named `hana`, continue on the Windows command line (`cmd.exe`).
+
+```shell
+cd hana
+mkdir build_Win32
+cmake .. -TLLVM-vs2014 -G"Visual Studio 14 2015"
+"C:\Program Files (x86)\MSBuild\14.0\Bin\MSBuild.exe" Boost.Hana.sln /p:Configuration=Debug /p:Platform=Win32 /v:m /m
+"C:\Program Files (x86)\MSBuild\14.0\Bin\MSBuild.exe" RUN_TESTS.vcxproj /p:Configuration=Debug /p:Platform=Win32
+```
+
+The verbosity of the build is reduced by the argument `/v:m`; the use all available cpus during the build is enabled with `/m`. Both may be omitted or modified.
+
+#### - 64bit Release build on the Windows command line
+
+In the same manner as the 32bit build, the following results in a 64bit solution:
+
+```shell
+cd hana
+mkdir build_Win64
+cmake .. -TLLVM-vs2014 -G"Visual Studio 14 2015 Win64"
+"C:\Program Files (x86)\MSBuild\14.0\Bin\MSBuild.exe" Boost.Hana.sln /p:Configuration=Release /p:Platform=x64 /v:m /m
+"C:\Program Files (x86)\MSBuild\14.0\Bin\MSBuild.exe" RUN_TESTS.vcxproj /p:Configuration=Release /p:Platform=x64
+```
+
+Note the difference for the invokation of cmake and MSBuild in the platform tag, and, yes, `LLVM-vs2014` is correct although being for VS 2015. If you intend to link against other Boost libraries to which Hana provides interfaces, such as MPL and Fusion, add `-DBOOST_ROOT=/path/to/boost` as argument to the cmake invokation.
+
+For a Hana build and test run, I highly recommend the use of the command line. Due to the close to 1000 test cases (and probably growing), MSVC (the IDE) is rather slow with all those background indexing processes. Unlike mentioned in quite a few other howtos, it is not necessary to run the above commands from a command line invoked from within Visual Studio. The regular `cmd.exe` is absolutely sufficient. All the necessary include and library paths are correctly defined either by cmake or the platform toolset.
+
+There also seems to be a chance in generating a build for ARM (replace Win64 with ARM in the above example), since being available as cmake generator. But this has not been tested, yet.
+
+#### - Building from a MSYS2/MinGW64 terminal
+
+The above commands may also be executed in an MSYS2/MinGW64 console, and will as well produce the MSVC compatible binaries. However, the slashes for the arguments of `MSBuild` might require to be given twice to be recognized as parameters rather than names of solution files, e.g. `//p:Platform=x64`.
+
+Note that invoking `cmake` in MSYS2/MinGW64 typically defaults to the 32bit Visual Studio generator, but does not automatically choose the LLVM/Clang-cl platform toolset.
+
+### MinGW64 with native LLVM/Clang
+
+To use a native MinGW64 toolchain, simply proceed with the instructions given for Linux, but specify the `MSYS Makefiles` generator. Since `cmake` defaults to GCC, you would also have to specify the compiler of your choice. Hence, start with
+
+```shell
+cd hana
+mkdir build_MinGW64
+cmake .. -DCMAKE_CXX_COMPILER=clang++ -G"MSYS Makefiles"
+make check
+```
+
+### Cygwin64 with native LLVM/Clang
+
+Unfortunately, Cygwin is not yet providing a standard C++ library that allows a successful build of all Hana tests. This is due to Clang linking against the GCC C++ library, `libstdc++`, which is currently at a version 4.9.3, whereas Hana requires at least a GCC version of 5.1. Above that version, all necessary C++ type traits are included in the standard library implementation. Also, Clang's own `libc++` is not yet provided either.
+Be patient, are choose one of the other options given above.
