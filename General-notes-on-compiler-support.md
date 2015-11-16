@@ -11,13 +11,27 @@ your system package manager for updates.
 The following table gives an overview on confirmed successful builds of Hana.
 If your system doesn't provide these versions, refer to the notes below.
 
-| Compiler / Standard library | Linux         | MacOS         | Windows        | Cygwin | MinGW64       | Notes                     |
+| Compiler / Standard library | Linux         | MacOS         | Windows        | Cygwin | MSYS2 / MinGW64       | Notes                     |
 | --------------------------- | :-----------: | :-----------: | :------------: | :----: | :-----------: |---------------------------|
-| GCC / any                   |       -       |       -       |       -        |    -   |       -       | Needs compiler bugfixes   |
+| GCC / any                   |       -       |       -       |       -        |    -   |       -       | see comment below             |
 | Clang / libc++              |     3.5.0     |     3.5.0     |       -        |    -   |       -       | `clang -stdlib=libc++`    |
 | Clang / libstdc++           | 3.5.0 / 5.1.0 |       -       |       -        |    -   | 3.7.0 / 5.2.0 | `clang -stdlib=libstdc++` |
 | Clang-cl / MSVC's std lib   |       -       |       -       | 3.7.0 / VS2015 |    -   |       -       | Modified Clang for MSVC   |
+| MSVC / MSVC's std lib       |       -       |       -       |       -        |    -   |       -       | see comment below         |
+| Intel C++                   |       -       |       -       |       -        |    -   |       -       | see comment below         |
 
+_Comment on GCC_: In general, GCC should be able to compile Hana starting at
+version 5.1.0. However, there remain a few compiler errors to be fixed, see 
+[ICE](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=67164) and
+[constexpr](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=67364). Once that
+has happened, GCC should be ready for action.
+
+_Comment on native MSVC and Intel C++ compilers_: Currently, both lack at least support
+of C++14 variable templates
+[N3651](http://en.cppreference.com/w/cpp/language/variable_template), one of the
+fundamental C++14 features Hana builds upon. Due to the prolonged update cycles,
+short term support for these compilers is rather unlikely. However, see below for an
+alternative in conjunction of MSVC using LLVM/Clang-cl.
 
 When building Hana fails on your system, you may have encountered a problem
 which you haven't been aware of, yet. The C++ standard specifies compiler
@@ -86,6 +100,8 @@ they are ported to the Windows platform and try to integrate into Windows
 exception handling. If you encounter linker errors containing missing symbols
 like `__gxx_personality_v0` or `__gxx_personality_seh0`, try to compile without
 exceptions using the compiler flag `-fno-exceptions`.
+A similar problem may arise due to thread support being enabled in the GCC library.
+In that case, try adding `-pthread` to enable linking with POSIX thread support.
 
 
 ### Other systems (Android, iOS, ...)
