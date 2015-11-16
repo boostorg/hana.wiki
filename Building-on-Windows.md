@@ -12,6 +12,7 @@ After downloading and unpacking Hana in a directory, here named `hana`, continue
 ```shell
 cd hana
 mkdir build_Win32
+cd build_Win32
 cmake .. -TLLVM-vs2014 -G"Visual Studio 14 2015"
 "C:\Program Files (x86)\MSBuild\14.0\Bin\MSBuild.exe" Boost.Hana.sln /p:Configuration=Debug /p:Platform=Win32 /v:m /m
 "C:\Program Files (x86)\MSBuild\14.0\Bin\MSBuild.exe" RUN_TESTS.vcxproj /p:Configuration=Debug /p:Platform=Win32
@@ -26,6 +27,7 @@ In the same manner as the 32bit build, the following results in a 64bit solution
 ```shell
 cd hana
 mkdir build_Win64
+cd build_Win64
 cmake .. -TLLVM-vs2014 -G"Visual Studio 14 2015 Win64"
 "C:\Program Files (x86)\MSBuild\14.0\Bin\MSBuild.exe" Boost.Hana.sln /p:Configuration=Release /p:Platform=x64 /v:m /m
 "C:\Program Files (x86)\MSBuild\14.0\Bin\MSBuild.exe" RUN_TESTS.vcxproj /p:Configuration=Release /p:Platform=x64
