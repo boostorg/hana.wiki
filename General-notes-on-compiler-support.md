@@ -1,5 +1,3 @@
-# General notes on compiler support for Hana
-
 Hana demands a fairly high compliance of the C++ compiler and standard C++
 library to the C++14 standard. Not all platforms support that natively, yet.
 On platforms providing full C++14 support, working with Hana is easy. On other
