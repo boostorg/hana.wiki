@@ -1,4 +1,4 @@
-Building and running the tests provided by Hana may be influended by a number
+Building and running the tests provided by Hana may be influenced by a number
 of configuration flags. These would be given as arguments to cmake, prefixed with `-D`, followed by the variable name, an equal sign, and the value. For instance,
 
 ```shell
