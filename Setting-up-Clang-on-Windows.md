@@ -1,7 +1,8 @@
 ### Visual Studio 2015 with Clang-cl
 
 The following are instructions to build Hana and run the tests with Visual Studio 2015 using the Clang-cl compiler. This apparently requires a functional Visual Studio 2015 installation.
-Stable releases of pre-built Clang-cl binaries are available from http://llvm.org/releases/download.html; snapshot releases from http://llvm.org/builds/. These binaries provide a special version of Clang which emulates the MSVC compiler, both in its arguments upon invocation, but also in its sometimes special C++ parsing and code generation behaviour. This binary is found after a standard installation in `C:\Program Files\LLVM\msbuild-bin\cl.exe`. Clang-cl also comes with a Visual Studio integration; just choose the platform toolset `LLVM-vs2014` in your VS project properties.
+Stable releases of pre-built Clang-cl binaries are available from http://llvm.org/releases/download.html; snapshot releases from http://llvm.org/builds/. These binaries provide a special version of Clang which emulates the MSVC compiler, both in its arguments upon invocation, but also in its sometimes special C++ parsing and code generation behaviour. This binary is found after a standard installation in `C:\Program Files\LLVM\msbuild-bin\cl.exe`. Clang-cl also comes with a Visual Studio integration; just choose the platform toolset `LLVM-vs2014` in your VS project properties. In case that isn't available after installing
+Clang-cl, point your explorer to `C:\Program Files\LLVM\tools\msbuild` and run `install.bat` (possibly requires admin rights).
 
 #### 32bit Debug build on the Windows command line
 
@@ -50,6 +51,7 @@ To use a native MinGW64 toolchain, simply proceed with the instructions given fo
 ```shell
 cd hana
 mkdir build_MinGW64
+cd build_MinGW64
 cmake .. -DCMAKE_CXX_COMPILER=clang++ -G"MSYS Makefiles"
 make check
 ```
