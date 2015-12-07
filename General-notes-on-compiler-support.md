@@ -20,11 +20,13 @@ If your system doesn't provide these versions, refer to the notes below.
 | MSVC / MSVC's std lib       |       -       |       -       |       -        |    -   |       -       | see comment below         |
 | Intel C++                   |       -       |       -       |       -        |    -   |       -       | see comment below         |
 
-_Comment on GCC_: In general, GCC should be able to compile Hana starting at
-version 5.1.0. However, there remain a few compiler errors to be fixed, see 
-[ICE](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=67164) and
-[constexpr](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=67364). Once that
-has happened, GCC should be ready for action.
+_Comment on GCC_: While GCC is advertised as being a full C++14 compiler, its
+support for C++14 is in fact very buggy. Hence, it is currently not capable of
+compiling Hana. Here is a (probably non-exhaustive) list of bugs preventing
+Hana to work on GCC:
+- [ ] https://gcc.gnu.org/bugzilla/show_bug.cgi?id=67364
+- [ ] https://gcc.gnu.org/bugzilla/show_bug.cgi?id=68754
+- [ ] https://gcc.gnu.org/bugzilla/show_bug.cgi?id=67164
 
 _Comment on native MSVC and Intel C++ compilers_: Currently, both lack at least support
 of C++14 variable templates
