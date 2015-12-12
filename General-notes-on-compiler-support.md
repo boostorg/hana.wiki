@@ -114,7 +114,9 @@ In that case, try adding `-pthread` to enable linking with POSIX thread support.
 
 
 ### Other systems (Android, iOS, ...)
-There are no reports yet about builds of Hana on other systems.
+There are no reports yet about builds of Hana on other systems. However, for Android
+and iOS you might want to take a look at MSVC using Clang/C2, which is intended to 
+provide cross-platform support for those systems. But this is not yet tested with Hana.
 
 Please give it a try and report success or failure by raising an issue at
 http://github.org/boostorg/hana.
