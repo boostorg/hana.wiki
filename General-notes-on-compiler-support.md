@@ -69,7 +69,7 @@ To be done
 ### Windows
 On Windows, the situation is a bit tricky since Microsoft's native compiler,
 MSVC, does not yet meet the required standard conformance. However, there are
-three possible solutions:
+several possible solutions:
 
 1. __Install Clang with Visual Studio integration__
 
@@ -80,12 +80,19 @@ three possible solutions:
     releases and http://llvm.org/builds for snapshot releases and the Visual
     Studio 2015 integration.
 
-2. __Install MinGW64__ and the packages for Clang
+2. __Use Clang/C2 from Visual Studio 2015 Update 1 or newer__
+
+    In it's recent update of Visual Studio 2015, Microsoft added a special
+    Clang frontend to work with its new compiler backend C2. See [Microsoft's
+    Developer Blog Post](http://blogs.msdn.com/b/vcblog/archive/2015/12/04/introducing-clang-with-microsoft-codegen-in-vs-2015-update-1.aspx) for more information.
+    However, this is not yet tested with Hana.
+
+3. __Install MinGW64__ and the packages for Clang
 
     They are confirmed to work. See http://sourceforge.net/projects/mingw-w64
     for an installer of one of many distributions.
 
-3. __Install Cygwin64__ along with the packages for Clang
+4. __Install Cygwin64__ along with the packages for Clang
 
     Unfortunately, there is only limited support since the Clang-provided libc++
     is not compilable, yet. See https://www.cygwin.com for the installer.
