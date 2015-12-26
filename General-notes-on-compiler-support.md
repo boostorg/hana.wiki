@@ -28,6 +28,7 @@ Hana to work on GCC:
 - [ ] https://gcc.gnu.org/bugzilla/show_bug.cgi?id=68754
 - [ ] https://gcc.gnu.org/bugzilla/show_bug.cgi?id=67164
 - [ ] https://gcc.gnu.org/bugzilla/show_bug.cgi?id=69059
+- [ ] https://gcc.gnu.org/bugzilla/show_bug.cgi?id=69060
 
 _Comment on native MSVC and Intel C++ compilers_: Currently, both lack at least support
 of C++14 variable templates
