@@ -1,4 +1,20 @@
-### Visual Studio 2015 with Clang-cl
+### Options for Clang on Windows
+
+There is quite a number of possibilities on how to use Clang on Windows.
+This page gives a brief overview on which options will lead to a working setup for Hana.
+- Visual Studio 2015 with Clang/C2 [currently fails]
+- Visual Studio 2015 with Clang/LLVM (Clang-Cl) [works]
+- MinGW64 with native Clang/LLVM [works]
+- Cygwin64 with native Clang [currently fails]
+
+Below you find some detailed descriptions for these configurations.
+
+### Visual Studio 2015 with Clang/C2
+
+Since Visual Studio 2015 Update 1, Microsoft added Clang as an official alternative frontend to its C2 backend code generator. However, this doesn't play well with CMake, yet, mainly since CMake doesn't recognize the alternative platform toolset `v140_clang_3_7` correctly, and fails at defining some flags (exceptions and debugging format) and directories correctly. This was last tested with CMake 3.5RC2 and MSVC 2015 Update 2 CTP.
+For now, you might want to resort to the next option:
+
+### Visual Studio 2015 with Clang/LLVM (Clang-cl)
 
 The following are instructions to build Hana and run the tests with Visual Studio 2015 using the Clang-cl compiler. This apparently requires a functional Visual Studio 2015 installation.
 Stable releases of pre-built Clang-cl binaries are available from http://llvm.org/releases/download.html; snapshot releases from http://llvm.org/builds/. These binaries provide a special version of Clang which emulates the MSVC compiler, both in its arguments upon invocation, but also in its sometimes special C++ parsing and code generation behaviour. This binary is found after a standard installation in `C:\Program Files\LLVM\msbuild-bin\cl.exe`. Clang-cl also comes with a Visual Studio integration; just choose the platform toolset `LLVM-vs2014` in your VS project properties. In case that isn't available after installing
@@ -42,9 +58,9 @@ There also seems to be a chance in generating a build for ARM (replace Win64 wit
 
 The above commands may also be executed in an MSYS2/MinGW64 console, and will as well produce the MSVC compatible binaries. However, the slashes for the arguments of `MSBuild` might require to be given twice to be recognized as parameters rather than names of solution files, e.g. `//p:Platform=x64`.
 
-Note that invoking `cmake` in MSYS2/MinGW64 typically defaults to the 32bit Visual Studio generator, but does not automatically choose the LLVM/Clang-cl platform toolset.
+Note that invoking `cmake` in MSYS2/MinGW64 typically defaults to the 32bit Visual Studio generator, but does not automatically choose the Clang-cl/LLVM platform toolset.
 
-### MinGW64 with native LLVM/Clang
+### MinGW64 with native Clang/LLVM
 
 To use a native MinGW64 toolchain, simply proceed with the instructions given for Linux, but specify the `MSYS Makefiles` generator. Since `cmake` defaults to GCC, you would also have to specify the compiler of your choice. Hence, start with
 
@@ -59,4 +75,4 @@ make check
 ### Cygwin64 with native Clang
 
 Unfortunately, Cygwin is not yet providing a standard C++ library that allows a successful build of all Hana tests. This is due to Clang linking against the GCC C++ library, `libstdc++`, which is currently at a version 4.9.3, whereas Hana requires at least a `libstdc++` version of 5.1. Also, Clang's own `libc++` is not yet provided either.
-Be patient, are choose one of the other options given above.
+Be patient, or choose one of the other options given above.
