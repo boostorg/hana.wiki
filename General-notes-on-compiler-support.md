@@ -87,7 +87,7 @@ several possible solutions:
     In it's recent update of Visual Studio 2015, Microsoft added a special
     Clang frontend to work with its new compiler backend C2. See [Microsoft's
     Developer Blog Post](http://blogs.msdn.com/b/vcblog/archive/2015/12/04/introducing-clang-with-microsoft-codegen-in-vs-2015-update-1.aspx) for more information.
-    However, this is not yet tested with Hana.
+    However, this is not yet tested with Hana, since there appear to be some issues with CMake to play nice with this configuration. You may give it a try, but make sure to use the latest updates from Microsoft.
 
 3. __Install MinGW64__ and the packages for Clang
 
