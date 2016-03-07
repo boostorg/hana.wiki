@@ -11,24 +11,14 @@ your system package manager for updates.
 The following table gives an overview on confirmed successful builds of Hana.
 If your system doesn't provide these versions, refer to the notes below.
 
-| Compiler / Standard library | Linux         | MacOS         | Windows        | Cygwin | MSYS2 / MinGW64       | Notes                     |
+| Compiler / Standard library | Linux         | MacOS         | Windows        | Cygwin | MSYS2 / MinGW64       | Notes             |
 | --------------------------- | :-----------: | :-----------: | :------------: | :----: | :-----------: |---------------------------|
-| GCC / any                   |       -       |       -       |       -        |    -   |       -       | see comment below             |
+| GCC / any                   |     6.0.0     |     6.0.0     |       -        |    -   |       -       | see comment below         |
 | Clang / libc++              |     3.5.0     |     3.5.0     |       -        |    -   |       -       | `clang -stdlib=libc++`    |
 | Clang / libstdc++           | 3.5.0 / 5.1.0 |       -       |       -        |    -   | 3.7.0 / 5.2.0 | `clang -stdlib=libstdc++` |
 | Clang-cl / MSVC's std lib   |       -       |       -       | 3.7.0 / VS2015 |    -   |       -       | Modified Clang for MSVC   |
 | MSVC / MSVC's std lib       |       -       |       -       |       -        |    -   |       -       | see comment below         |
 | Intel C++                   |       -       |       -       |       -        |    -   |       -       | see comment below         |
-
-_Comment on GCC_: While GCC is advertised as being a full C++14 compiler, its
-support for C++14 is in fact very buggy. Hence, it is currently not capable of
-compiling Hana. Here is a (probably non-exhaustive) list of bugs preventing
-Hana to work on GCC:
-- [ ] https://gcc.gnu.org/bugzilla/show_bug.cgi?id=67364
-- [ ] https://gcc.gnu.org/bugzilla/show_bug.cgi?id=68754
-- [ ] https://gcc.gnu.org/bugzilla/show_bug.cgi?id=67164
-- [ ] https://gcc.gnu.org/bugzilla/show_bug.cgi?id=69059
-- [ ] https://gcc.gnu.org/bugzilla/show_bug.cgi?id=69060
 
 _Comment on native MSVC and Intel C++ compilers_: Currently, both lack at least support
 of C++14 variable templates
@@ -117,7 +107,7 @@ In that case, try adding `-pthread` to enable linking with POSIX thread support.
 
 ### Other systems (Android, iOS, ...)
 There are no reports yet about builds of Hana on other systems. However, for Android
-and iOS you might want to take a look at MSVC using Clang/C2, which is intended to 
+and iOS you might want to take a look at MSVC using Clang/C2, which is intended to
 provide cross-platform support for those systems. But this is not yet tested with Hana.
 
 Please give it a try and report success or failure by raising an issue at
