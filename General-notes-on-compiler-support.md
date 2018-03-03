@@ -111,4 +111,4 @@ and iOS you might want to take a look at MSVC using Clang/C2, which is intended 
 provide cross-platform support for those systems. But this is not yet tested with Hana.
 
 Please give it a try and report success or failure by raising an issue at
-http://github.org/boostorg/hana.
+http://github.com/boostorg/hana.
