@@ -21,8 +21,8 @@ it locally and tell Hana how to use it. To do so, you must specify
 3. A custom search path for loading shared libraries at runtime. This will be
    looked up by your program at startup time.
    ```shell
-  export LD_LIBRARY_PATH="${LD_LIBRARY_PATH}:/path/to/std-library"
-  ```
+   export LD_LIBRARY_PATH="${LD_LIBRARY_PATH}:/path/to/std-library"
+   ```
 
 For example, using a custom libc++ on my Linux box looks like:
 ```shell
