@@ -5,7 +5,7 @@ platforms, you might have to jump through some hoops to get it working.
 
 In general, the recommended compiler on any platform is Clang in its most
 recent stable version. However, compiler developers and package maintainers
-are currently making fast progress on C++14 standard compliance. So, check
+are currently making fast progress on C++14 standard compliance, for example Microsoft's MSVC compiler. So, check
 your system package manager for updates.
 
 The following table gives an overview on confirmed successful builds of Hana.
@@ -16,17 +16,15 @@ If your system doesn't provide these versions, refer to the notes below.
 | GCC / any                   |     6.0.0     |     6.0.0     |       -        |    -   |       -       | see comment below         |
 | Clang / libc++              |     3.5.0     |     3.5.0     |       -        |    -   |       -       | `clang -stdlib=libc++`    |
 | Clang / libstdc++           | 3.5.0 / 5.1.0 |       -       |       -        |    -   | 3.7.0 / 5.2.0 | `clang -stdlib=libstdc++` |
-| Clang-cl / MSVC's std lib   |       -       |       -       | 3.7.0 / VS2015 |    -   |       -       | Modified Clang for MSVC   |
-| MSVC / MSVC's std lib       |       -       |       -       |       -        |    -   |       -       | see comment below         |
+| MSVC / MSVC's std lib       |       -       |       -       | VS2017 Update 7 or later |    -   |       -       | see comment below         |
 | Intel C++                   |       -       |       -       |       -        |    -   |       -       | see comment below         |
 
-_Comment on native MSVC and Intel C++ compilers_: Currently, both lack at least support
+_Comment on native Intel C++ compiler_: Currently, it lacks at least support
 of C++14 variable templates
 [N3651](http://en.cppreference.com/w/cpp/language/variable_template), one of the
 fundamental C++14 features Hana builds upon. Due to the prolonged update cycles,
-short term support for these compilers is rather unlikely. However, see below for an
-alternative in conjunction of MSVC using LLVM/Clang-cl.
-
+short term support for this compiler is rather unlikely.
+ 
 When building Hana fails on your system, you may have encountered a problem
 which you haven't been aware of, yet. The C++ standard specifies compiler
 requirements and a Standard C++ Library. Both have to meet the C++14 standard
@@ -59,11 +57,13 @@ To be done
 
 
 ### Windows
-On Windows, the situation is a bit tricky since Microsoft's native compiler,
-MSVC, does not yet meet the required standard conformance. However, there are
-several possible solutions:
+On Windows, the Microsoft's native compiler, MSVC, has met the required standard conformance starting with their VS2017 Update 7 release. With that, there are now several options available:
 
-1. __Install Clang with Visual Studio integration__
+1. __Install MSVC compiler from Visual Studio 2017 Update 7 or later__
+
+    As mentioned in these VCBlogs https://blogs.msdn.microsoft.com/vcblog/2018/06/04/use-boost-hana-via-vcpkg-with-the-latest-msvc-compiler/ and https://blogs.msdn.microsoft.com/vcblog/2018/05/07/announcing-msvc-conforms-to-the-c-standard/ , starting with Update 7 release of VS2017 MSVC is conformant to C++ standards and there is Boost.Hana branch that will work with the compiler. Official Boost.Hana branch will work with final VS2017 Update release.
+
+2. __Install Clang with Visual Studio integration__
 
     This is a special pre-built binary, intended as a drop-in replacement for
     MSVC with integration into Visual Studio. This compiler will use the
@@ -71,13 +71,6 @@ several possible solutions:
     Hana successfully. See http://llvm.org/releases/download.html for stable
     releases and http://llvm.org/builds for snapshot releases and the Visual
     Studio 2015 integration.
-
-2. __Use Clang/C2 from Visual Studio 2015 Update 1 or newer__
-
-    In it's recent update of Visual Studio 2015, Microsoft added a special
-    Clang frontend to work with its new compiler backend C2. See [Microsoft's
-    Developer Blog Post](http://blogs.msdn.com/b/vcblog/archive/2015/12/04/introducing-clang-with-microsoft-codegen-in-vs-2015-update-1.aspx) for more information.
-    However, this is not yet tested with Hana, since there appear to be some issues with CMake to play nice with this configuration. You may give it a try, but make sure to use the latest updates from Microsoft.
 
 3. __Install MinGW64__ and the packages for Clang
 
@@ -107,8 +100,8 @@ In that case, try adding `-pthread` to enable linking with POSIX thread support.
 
 ### Other systems (Android, iOS, ...)
 There are no reports yet about builds of Hana on other systems. However, for Android
-and iOS you might want to take a look at MSVC using Clang/C2, which is intended to
-provide cross-platform support for those systems. But this is not yet tested with Hana.
+and iOS you might want to take a look at MSVC using their /permissive- mode, which is intended to
+provide cross-platform support for those systems.
 
 Please give it a try and report success or failure by raising an issue at
 http://github.com/boostorg/hana.
