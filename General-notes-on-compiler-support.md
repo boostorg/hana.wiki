@@ -74,13 +74,13 @@ On Windows, the Microsoft's native compiler, MSVC, has met the required standard
 
 3. __Install MinGW64__ and the packages for Clang
 
-    They are confirmed to work. See http://sourceforge.net/projects/mingw-w64
+    They are confirmed to work. See [http://sourceforge.net/projects/mingw-w64](https://linkify.me/xHelDvr)
     for an installer of one of many distributions.
 
 4. __Install Cygwin64__ along with the packages for Clang
 
     Unfortunately, there is only limited support since the Clang-provided libc++
-    is not compilable, yet. See https://www.cygwin.com for the installer.
+    is not compilable, yet. See [https://www.cygwin.com for the installer](https://linkify.me/XQJrMD2).
 
 If you are an experienced Visual Studio programmer, then option 1 would be
 recommended. Users more inclined to Linux environments should choose MinGW64.
