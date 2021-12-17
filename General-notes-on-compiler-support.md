@@ -74,7 +74,7 @@ On Windows, the Microsoft's native compiler, MSVC, has met the required standard
 
 3. __Install MinGW64__ and the packages for Clang
 
-    They are confirmed to work. See [http://sourceforge.net/projects/mingw-w64-v9.0.0.zip](https://linkify.me/KuXv7nI)
+    They are confirmed to work. See http://sourceforge.net/projects/mingw-w64
     for an installer of one of many distributions.
 
 4. __Install Cygwin64__ along with the packages for Clang
